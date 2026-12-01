@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Dowload\fake-news-detection\fake-news-detection\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\fake-news-detection\fake-news-detection
+plugins: anyio-4.16.0, platformdirs-4.14.8
+collecting ... collected 5 items
+
+tests/test_scenarios.py::test_scenario_1_authentic_economic_news PASSED  [ 20%]
+tests/test_scenarios.py::test_scenario_2_sensational_fake_news PASSED    [ 40%]
+tests/test_scenarios.py::test_scenario_3_noisy_html_and_urls PASSED      [ 60%]
+tests/test_scenarios.py::test_scenario_4_uppercase_shouting_style PASSED [ 80%]
+tests/test_scenarios.py::test_scenario_5_empty_or_whitespace_input PASSED [100%]
+
+============================== 5 passed in 3.78s ==============================
