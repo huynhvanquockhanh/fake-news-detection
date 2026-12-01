@@ -21,3 +21,7 @@ def test_strip_source_prefix():
 
 def test_preprocess_keeps_text_without_prefix():
     assert preprocess("Bài viết bình thường.") == "Bài viết bình thường."
+
+
+def test_clean_text_removes_twitter_pic_links():
+    assert clean_text("Xem ngay pic.twitter.com/AbC123 nhé") == "Xem ngay nhé"
