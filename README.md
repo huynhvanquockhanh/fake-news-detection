@@ -8,6 +8,8 @@ From this project folder, start the API and static website with:
 
 Then open `http://localhost:8504`. The page is served from `frontend/code.html`; FastAPI exposes the classifier at `/api/analyze`. Streamlit is no longer used to serve the website.
 
+Hướng dẫn cài đặt và kịch bản quay demo: [docs/huong_dan_cai_dat_va_demo.md](docs/huong_dan_cai_dat_va_demo.md).
+
 # 🛡️ Hệ thống AI tự động phân loại tin tức giả (Fake News Detection)
 
 **Đồ án cơ sở 2** – Khoa Công nghệ thông tin, Trường Đại học Nam Cần Thơ  
