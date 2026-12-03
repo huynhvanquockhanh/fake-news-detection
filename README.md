@@ -61,7 +61,7 @@ fake-news-detection/
 
 Lưu ý: các CSV trong `data/` và mô hình `.joblib` trong `models/` chỉ nằm trên máy cục bộ, không có trên GitHub vì bị `.gitignore` loại trừ. Cần cung cấp các tệp này riêng khi thiết lập môi trường chạy.
 
-# Hướng dẫn cài đặt và quay video demo
+## Hướng dẫn cài đặt
 
 ### 1. Giới thiệu
 
@@ -120,19 +120,3 @@ Từ thư mục gốc dự án, chạy:
 Mở `http://localhost:8504`. Kiểm tra trạng thái API tại `http://localhost:8504/health`; phản hồi cần có `"model_exists": true`. Dừng máy chủ bằng `Ctrl + C`.
 
 Nếu báo thiếu mô hình, kiểm tra tên và vị trí tệp. Nếu xuất hiện `WinError 10048`, cổng 8504 đã được một phiên ứng dụng khác sử dụng; dừng phiên cũ bằng `Ctrl + C` hoặc tiếp tục dùng trang đang chạy.
-
-### 6. Kịch bản video demo (khoảng 3–4 phút)
-
-1. **Giới thiệu:** Nêu tên đề tài và mục tiêu hỗ trợ nhận diện dấu hiệu tin giả.
-2. **Mở website:** Giới thiệu giao diện, lựa chọn chủ đề và các bài mẫu.
-3. **Kiểm chứng:** Chọn một bài mẫu tiếng Anh, bấm **Kiểm chứng ngay**, trình bày nhãn và xác suất mô hình.
-4. **Giải thích:** Chỉ vào từ/cụm từ tô màu và bảng hướng tác động. Nói rõ đây là tín hiệu của mô hình, không phải kết luận xác minh độc lập.
-5. **Tính năng khác:** Mở một kết quả trong lịch sử, minh họa chọn mục để xóa và chuyển sáng/tối.
-6. **Kết luận:** Nhắc người xem đối chiếu nguồn tin; kết quả mô hình chỉ mang tính tham khảo.
-
-### Chuẩn bị quay
-
-- Dùng OBS Studio hoặc Xbox Game Bar (`Win + Alt + R`) để quay màn hình; kiểm tra micro trước khi ghi.
-- Đóng cửa sổ và thông báo không liên quan; mở sẵn website và chuẩn bị bài mẫu.
-- Quay toàn bộ cửa sổ trình duyệt, giữ chữ dễ đọc; không cần đưa cửa sổ terminal lên hình sau khi website đã khởi động.
-- Lưu video MP4 với tên dễ nhận biết, ví dụ `Video_Demo_Fake_News_Detection.mp4`.
