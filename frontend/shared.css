@@ -473,3 +473,13 @@ html.dark .form-input:hover { border-color:#7fa6e8!important; }
 html.dark .form-input:focus { border-color:#78a9ff!important; box-shadow:0 0 0 3px rgba(96,165,250,.22),0 4px 14px rgba(0,0,0,.2)!important; }
 .history-empty-state { display:flex; min-height:88px; align-items:center; padding:22px!important; border:1.5px solid #c5d1e2!important; border-radius:16px!important; background:#fff!important; box-shadow:0 4px 14px rgba(28,48,78,.055); color:#334155!important; font-size:14px; line-height:1.6; }
 html.dark .history-empty-state { border-color:#465a75!important; background:#1b2a3e!important; color:#dce7f5!important; box-shadow:0 4px 14px rgba(0,0,0,.2); }
+/* Dark palette corrections: keep every large page surface dark behind light text. */
+html.dark body.bg-surface { background:linear-gradient(145deg,#0b1220 0%,#101a2b 52%,#0c1b2b 100%)!important; color:#f1f5f9!important; }
+html.dark main.bg-surface { background:radial-gradient(ellipse at 88% 8%,rgba(14,116,144,.16),transparent 34%),linear-gradient(145deg,#0b1220 0%,#101a2b 56%,#0c1b2b 100%)!important; color:#f1f5f9!important; }
+html.dark .text-tertiary { color:#63dfbd!important; }
+html.dark .nav-link { color:#c0cde0; }
+html.dark .nav-link:hover,html.dark .nav-link.active { color:#8db8ff; }
+html.dark .news-suggestions-heading span { color:#93c5fd; }
+html.dark #bias-label { color:#6ee7c3!important; }
+html.dark .sample-tag { color:#e2eaf5; }
+html.dark .sample-tag:hover { color:#fff; }
