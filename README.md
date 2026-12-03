@@ -31,15 +31,31 @@ Hệ thống tự động phân loại bài báo thành tin thật hoặc tin gi
 
 ```text
 fake-news-detection/
-├── app.py                  # FastAPI website and classifier API
-├── data/
-│   ├── raw/                # Dữ liệu gốc ISOT (không đưa lên GitHub)
-│   └── processed/          # Dữ liệu đã làm sạch và chia train/val/test
-├── docs/
-│   ├── figures/            # Toàn bộ biểu đồ EDA, so sánh mô hình, ROC-AUC, Top Features
-│   └── test_log_g42.txt    # Log kết quả kiểm thử tự động các kịch bản nhập liệu
-├── models/                 # Mô hình đã huấn luyện và tối ưu (best_model_final.joblib)
-├── notebooks/              # Chuỗi notebook thực nghiệm (00 -> 07)
-├── src/fakenews/           # Thư viện lõi (data, preprocess, baseline, models, tuning)
-├── tests/                  # Bộ kiểm thử tự động (pytest)
-└── requirements.txt        # Danh sách thư viện phụ thuộc
+├── app.py                  # FastAPI API và phục vụ website
+├── frontend/               # Giao diện HTML/CSS/JS
+│   ├── code.html
+│   ├── shared.css
+│   ├── shared.js
+│   ├── component.js
+│   ├── three_scene.js
+│   └── README.md
+├── data/                   # Tệp CSV cục bộ, bị .gitignore loại trừ
+│   ├── raw/isot/
+│   │   ├── Fake.csv
+│   │   └── True.csv
+│   └── processed/
+│       ├── bao_cao_lam_sach.csv
+│       ├── train.csv
+│       ├── val.csv
+│       └── test.csv
+├── docs/                   # Tài liệu và hình phân tích
+├── models/                 # Mô hình cục bộ, bị .gitignore loại trừ
+├── notebooks/              # Notebook thực nghiệm
+├── src/                    # Mã tiền xử lý và huấn luyện
+├── tests/                  # Kiểm thử
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+Lưu ý: các CSV trong `data/` và mô hình `.joblib` trong `models/` chỉ nằm trên máy cục bộ, không có trên GitHub vì bị `.gitignore` loại trừ. Cần cung cấp các tệp này riêng khi thiết lập môi trường chạy.
