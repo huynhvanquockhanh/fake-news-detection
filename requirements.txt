@@ -28,7 +28,6 @@ shap
 # API và giao diện
 fastapi
 uvicorn
-streamlit
 
 # Kiểm thử
 pytest

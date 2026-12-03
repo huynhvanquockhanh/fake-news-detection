@@ -1,3 +1,13 @@
+## Run the native HTML website
+
+From this project folder, start the API and static website with:
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+Then open `http://localhost:8504`. The page is served from `frontend/code.html`; FastAPI exposes the classifier at `/api/analyze`. Streamlit is no longer used to serve the website.
+
 # 🛡️ Hệ thống AI tự động phân loại tin tức giả (Fake News Detection)
 
 **Đồ án cơ sở 2** – Khoa Công nghệ thông tin, Trường Đại học Nam Cần Thơ  
@@ -21,7 +31,7 @@ Hệ thống tự động phân loại bài báo thành tin thật hoặc tin gi
 
 ```text
 fake-news-detection/
-├── app.py                  # Ứng dụng Web Demo Streamlit (Dark Mode + XAI)
+├── app.py                  # FastAPI website and classifier API
 ├── data/
 │   ├── raw/                # Dữ liệu gốc ISOT (không đưa lên GitHub)
 │   └── processed/          # Dữ liệu đã làm sạch và chia train/val/test

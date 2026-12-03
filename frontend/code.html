@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>Veritas AI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100..900&amp;family=Newsreader:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+
+    /* Editorial Tech-Art Architectural Grid */
+    .editorial-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(28, 42, 200, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 42, 200, 0.04) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 40%, transparent 100%);
+    }
+
+    /* Ambient Orb Floating */
+    @keyframes float-slow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(24px, -18px) scale(1.04); }
+      66% { transform: translate(-16px, 14px) scale(0.97); }
+    }
+    @keyframes float-reverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-22px, -24px) scale(1.05); }
+    }
+    .animate-orb-slow {
+      animation: float-slow 16s ease-in-out infinite;
+    }
+    .animate-orb-reverse {
+      animation: float-reverse 20s ease-in-out infinite;
+    }
+
+    /* Deepfake Vision Scan Line */
+    @keyframes scan-line {
+      0% { transform: translateY(-100%); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(320%); opacity: 0; }
+    }
+    .animate-scan {
+      animation: scan-line 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Neural Waveform Subtle Pulse */
+    @keyframes wave-pulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.85; }
+      50% { transform: scaleY(1.18); opacity: 1; }
+    }
+    .animate-wave {
+      transform-origin: center;
+      animation: wave-pulse 3.2s ease-in-out infinite;
+    }
+
+    /* Node Constellation Pulse */
+    @keyframes node-ping {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.8); opacity: 0; }
+    }
+    .animate-node-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: node-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-orb-slow,
+      .animate-orb-reverse,
+      .animate-scan,
+      .animate-wave,
+      .animate-node-ring,
+      .animate-pulse {
+        animation: none !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#faf8fe",
+            "on-primary-fixed-variant": "#1d2cc9",
+            "surface-container-highest": "#e3e2e7",
+            "secondary-fixed": "#ffdad7",
+            "secondary": "#b71422",
+            "on-tertiary-container": "#62efb3",
+            "primary-container": "#3b49df",
+            "on-background": "#1a1b20",
+            "outline": "#757687",
+            "secondary-container": "#db3237",
+            "surface-container": "#efedf3",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#ffb3ae",
+            "on-secondary-fixed": "#410004",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e9e7ed",
+            "primary-fixed": "#e0e0ff",
+            "tertiary-fixed": "#6ffbbe",
+            "on-secondary-fixed-variant": "#930014",
+            "on-secondary-container": "#fffbff",
+            "on-primary-fixed": "#000668",
+            "primary": "#1c2ac8",
+            "inverse-surface": "#2f3035",
+            "on-surface": "#1a1b20",
+            "tertiary-container": "#006b49",
+            "error": "#ba1a1a",
+            "background": "#faf8fe",
+            "inverse-on-surface": "#f2f0f6",
+            "outline-variant": "#c6c5d8",
+            "inverse-primary": "#bdc2ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#e3e2e7",
+            "on-tertiary-fixed": "#002113",
+            "on-tertiary-fixed-variant": "#005236",
+            "tertiary": "#005036",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#dbd9df",
+            "on-surface-variant": "#454655",
+            "surface": "#faf8fe",
+            "surface-container-low": "#f4f3f9",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-primary-container": "#d2d4ff",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#bdc2ff",
+            "surface-tint": "#3c4ae0",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Be Vietnam Pro"],
+            "title-md": ["Be Vietnam Pro"],
+            "label-lg": ["Be Vietnam Pro"],
+            "label-sm": ["Be Vietnam Pro"],
+            "headline-lg-mobile": ["Newsreader"],
+            "headline-md-mobile": ["Newsreader"],
+            "body-lg": ["Be Vietnam Pro"],
+            "title-lg": ["Be Vietnam Pro"],
+            "headline-sm": ["Newsreader"],
+            "headline-md": ["Newsreader"],
+            "body-md": ["Be Vietnam Pro"],
+            "headline-lg": ["Newsreader"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-md-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<script type="importmap">
+  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}
+</script>
+<link href="/shared.css" rel="stylesheet"/>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface">
+<div id="cursor-glow" aria-hidden="true"></div><canvas id="particle-canvas" aria-hidden="true"></canvas><div id="cursor-ring" aria-hidden="true"></div><div id="cursor-dot" aria-hidden="true"></div>
+<header id="navbar" class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter">
+<a class="flex items-center gap-space-sm shrink-0" data-path="trang-chủ" href="#">
+<img alt="Veritas AI Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbUD2HrW67Yf6O3XmRU-46hLZSqr1r_-F5gc6ElHWwt46SJnfRJy-7PfDcSYG5ogzfeVK1N9vcvZ3CVWEoGsosZ7IWmNWXorlkNVyqjGhqCvSJ_ieNSHAqX9TSIs0wnbhu-QBHmX53R8LxJeRjCBLdQ8hXILcE-299q9e35Zvq11-Y8zkLN8PM5o7Tf1Cnu8TakBpaX4OeDDKmgSvBdcdE6jD1d_GLFdOhUTJhKOM"/>
+<span class="font-title-lg text-title-lg tracking-tight text-on-surface">Veritas AI</span>
+</a>
+<nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold">
+<a class="nav-link active" href="#verify-section">Trang chủ</a>
+<a class="nav-link" href="#verify-section">Kiểm chứng nhanh</a>
+<a class="nav-link" href="#features-section">Công nghệ AI</a>
+<a class="nav-link" href="#recent-section">Thư viện dữ liệu</a>
+</nav>
+<div class="flex items-center gap-space-md shrink-0">
+<a class="px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap" data-path="dùng-thử-ngay" href="#">Dùng thử ngay</a>
+<button id="theme-toggle" class="theme-toggle" role="switch" aria-checked="false" type="button" aria-label="Chuyển sang giao diện tối" title="Chuyển giao diện sáng/tối"><span class="sr-only">Toggle light and dark theme</span></button>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface">
+<div class="flex flex-col w-full">
+<!-- 1. Hero Section -->
+<section id="verify-section" class="relative w-full overflow-hidden py-space-xl lg:py-24">
+<!-- Architectural Grid & Layered Organic Gradient Orbs -->
+<div class="pointer-events-none absolute inset-0 editorial-grid"></div>
+<div class="pointer-events-none absolute -top-28 -right-24 w-[540px] h-[540px] rounded-full bg-primary-container/12 blur-3xl animate-orb-slow"></div>
+<div class="pointer-events-none absolute top-44 -left-32 w-[440px] h-[440px] rounded-full bg-secondary-container/10 blur-3xl animate-orb-reverse"></div>
+<div class="pointer-events-none absolute -bottom-24 right-1/3 w-[360px] h-[360px] rounded-full bg-tertiary-fixed-dim/10 blur-3xl animate-orb-slow"></div>
+<div class="relative max-w-7xl mx-auto px-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Left Editorial Column (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-wider">
+                Nền tảng Kiểm chứng AI Thế hệ mới
+              </span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">C&Ocirc;NG C&#7908; KI&#7874;M CH&#7912;NG</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+              Nhìn thấu sự thật giữa dòng chảy thông tin
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Ph&acirc;n t&iacute;ch &#273;&#7863;c tr&#432;ng ng&ocirc;n ng&#7919; v&agrave; d&#7845;u hi&#7879;u di&#7877;n &#273;&#7841;t &#273;&#7875; h&#7895; tr&#7907; b&#7841;n &#273;&aacute;nh gi&aacute; tin t&#7913;c tr&#432;&#7899;c khi chia s&#7867;. K&#7871;t qu&#7843; ch&#7881; mang t&iacute;nh tham kh&#7843;o.</p>
+<!-- Sleek Verification Input Bar -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-2 shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mt-space-xs">
+<div class="flex flex-col gap-2 flex-1 px-3 py-2 min-w-0">
+<textarea class="form-input w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none min-w-0 resize-y" id="verify-input" rows="4" placeholder="D&#225;n ti&#234;u &#273;&#7873; v&#224; n&#7897;i dung b&#224;i vi&#7871;t c&#7847;n ki&#7875;m ch&#7913;ng..."></textarea>
+<select id="verify-topic" class="form-input w-full rounded-lg bg-surface-container-low px-3 py-2 text-on-surface"><option>Th&#7901;i s&#7921;</option><option>Y t&#7871;</option><option>T&#224;i ch&#237;nh</option><option>M&#7841;ng x&#227; h&#7897;i</option><option>Khoa h&#7885;c</option><option>Kh&#225;c</option></select>
+</div>
+<button class="btn-primary px-6 py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all duration-200 hover:-translate-y-0.5 shadow-sm flex items-center justify-center gap-2 shrink-0 cursor-pointer" id="verify-btn" type="button">
+<span>Kiểm chứng ngay</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div id="verify-error" class="hidden mt-2 rounded-lg border border-secondary-fixed bg-secondary-fixed px-4 py-3 text-sm text-on-secondary-fixed" role="alert"></div>
+<!-- Quick-try Sample Tags -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant mr-1">Thử nhanh:</span>
+<button class="sample-tag px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-sm text-label-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer" data-sample="kinh-te" type="button">
+                Tin kinh tế
+              </button>
+<button class="sample-tag px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-sm text-label-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer" data-sample="y-te" type="button">
+                Y tế &amp; Sức khỏe
+              </button>
+<button class="sample-tag px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-sm text-label-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer" data-sample="mang-xa-hoi" type="button">
+                Mạng xã hội
+              </button>
+</div>
+<section class="news-suggestions" aria-live="polite">
+  <div class="news-suggestions-heading"><h3 id="suggestion-heading">B&#224;i g&#7907;i &#253; &#273;&#7875; ki&#7875;m tra</h3><span id="suggestion-count"></span></div>
+  <p class="news-suggestions-note">B&#224;i m&#7851;u minh h&#7885;a theo ch&#7911; &#273;&#7873;, kh&ocirc;ng ph&#7843;i tin th&#7901;i s&#7921; &#273;&atilde; x&#225;c th&#7921;c. Ch&#7885;n m&#7897;t b&#224;i &#273;&#7875; n&#7841;p v&#224;o &ocirc; ki&#7875;m tra.</p>
+  <div id="topic-suggestions" class="news-suggestions-grid"></div>
+</section>
+</div>
+<!-- Right Artistic Visual Centerpiece (5 cols) -->
+<div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+<div id="three-scene" class="three-scene" aria-hidden="true"><div class="three-fallback"></div></div>
+<div id="resultCard" tabindex="-1" class="analysis-result-card glass-card w-full bg-surface/90 backdrop-blur-xl rounded-xl p-space-lg shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col gap-space-lg relative z-10">
+<!-- Card Header -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Phân tích Trực tiếp</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm" id="live-badge">Ch&#432;a c&oacute; k&#7871;t qu&#7843;</span>
+</div>
+<!-- Credibility Gauge + Headline -->
+<div class="flex items-center gap-space-lg">
+<!-- Inline SVG Progress Ring (animates on load) -->
+<div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+<svg class="w-24 h-24 -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container-high" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-tertiary transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" id="gauge-ring" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset="263.89" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-on-surface" id="gauge-score">?</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Độ tin cậy tổng hợp</span>
+<p class="font-title-md text-title-md text-on-surface line-clamp-2" id="live-title">D&aacute;n n&#7897;i dung b&agrave;i vi&#7871;t &#273;&#7875; b&#7855;t &#273;&#7847;u ki&#7875;m ch&#7913;ng</p>
+</div>
+</div>
+<!-- Model probabilities and explanation -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Model prediction probabilities</span><span class="font-label-sm text-tertiary" id="bias-label">Awaiting article</span></div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden flex"><div class="h-full bg-tertiary transition-all duration-1000 ease-out" id="bar-fact" style="width:0%"></div><div class="h-full bg-primary transition-all duration-1000 ease-out hidden" id="bar-neutral" style="width:0%"></div><div class="h-full bg-secondary transition-all duration-1000 ease-out" id="bar-bias" style="width:0%"></div></div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant"><span>Real: <strong class="text-on-surface" id="val-fact">0%</strong></span><span>Fake: <strong class="text-on-surface" id="val-bias">0%</strong></span><span id="val-neutral" class="hidden">?</span></div>
+</div>
+<div class="flex flex-col gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">Terms influencing the prediction</span><div id="live-terms" tabindex="-1" class="flex flex-wrap gap-2"><span class="text-sm text-on-surface-variant">Terms appear after analysis.</span></div></div>
+<section id="evidence-section" class="evidence-section hidden" aria-live="polite">
+  <div class="evidence-heading"><h3>T&#7915; ng&#7919; &#7843;nh h&#432;&#7903;ng &#273;&#7871;n d&#7921; &#273;o&#225;n</h3><p>C&#225;c t&#7915; &#273;&#432;&#7907;c t&#244; m&#224;u l&#224; t&#237;n hi&#7879;u m&#244; h&#236;nh s&#7917; d&#7909;ng, kh&#244;ng ph&#7843;i k&#7871;t lu&#7853;n ri&#234;ng l&#7867; v&#7873; t&#237;nh th&#7853;t gi&#7843; c&#7911;a t&#7915; &#273;&#243;.</p></div>
+  <div class="evidence-legend"><span><i class="evidence-dot evidence-dot-real"></i>Nghi&#234;ng v&#7873; tin th&#7853;t</span><span><i class="evidence-dot evidence-dot-fake"></i>Nghi&#234;ng v&#7873; tin gi&#7843;</span></div>
+  <div id="evidence-article" class="evidence-article"></div>
+  <div class="evidence-table-wrap"><table class="evidence-table"><thead><tr><th>T&#7915; / c&#7909;m t&#7915;</th><th>Tr&#7885;ng s&#7889; m&#244; h&#236;nh</th><th>H&#432;&#7899;ng t&#225;c &#273;&#7897;ng</th></tr></thead><tbody id="evidence-rows"></tbody></table></div>
+</section>
+<div class="hidden"><span>Source verification</span><span>Not available in this demo</span></div>
+<!-- Source Cross-Reference Indicators -->
+<div id="source-cross-reference" class="flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Đối chiếu Nguồn tin (3/3 khớp)</span>
+<div class="grid grid-cols-3 gap-space-sm">
+<div class="bg-surface-container-lowest rounded-lg p-2.5 shadow-sm flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[18px] shrink-0">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Cổng TTĐT</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2.5 shadow-sm flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[18px] shrink-0">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">TTXVN</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2.5 shadow-sm flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[18px] shrink-0">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">VnExpress</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Editorial feature cards -->
+<section id="features-section" class="features-section reveal-on-scroll"><div class="features-inner">
+<div class="features-heading"><span class="feature-kicker">01 / T&iacute;nh n&#259;ng</span><h2>Ph&acirc;n t&iacute;ch r&otilde; r&agrave;ng, c&oacute; gi&#7843;i th&iacute;ch</h2><p>C&ocirc;ng c&#7909; xem x&eacute;t d&#7845;u hi&#7879;u ng&ocirc;n ng&#7919;, t&iacute;n hi&#7879;u ngu&#7891;n tin v&agrave; l&#432;u l&#7841;i c&aacute;c l&#432;&#7907;t ki&#7875;m tra.</p></div>
+<div class="features-grid">
+<article role="button" tabindex="0" data-feature-action="input" aria-label="M&#7903; ph&#7847;n ph&acirc;n t&iacute;ch b&agrave;i vi&#7871;t" class="feature-card">
+  <div class="feature-card-top"><span class="feature-icon feature-icon-blue"><span class="material-symbols-outlined">psychology</span></span><span class="feature-eyebrow">NLP &bull; V&#258;N B&#7842;N</span></div>
+  <h3>Ph&acirc;n t&iacute;ch ng&#7919; ngh&#297;a AI</h3><p>Nh&#7853;n di&#7879;n c&#7845;u tr&uacute;c c&acirc;u gi&#7853;t g&acirc;n, d&#7845;u hi&#7879;u ng&ocirc;n ng&#7919; v&agrave; c&aacute;c t&#7915; c&oacute; &#7843;nh h&#432;&#7903;ng &#273;&#7871;n d&#7921; &#273;o&aacute;n.</p>
+  <div class="feature-metric"><div><span>D&#7845;u hi&#7879;u ng&ocirc;n ng&#7919;</span><strong>Ph&acirc;n t&iacute;ch theo ng&#7919; c&#7843;nh</strong></div><svg viewBox="0 0 140 48" aria-hidden="true"><path d="M3 39 C18 37 20 26 34 29 S51 35 65 23 S87 13 100 19 S119 14 137 8"/><circle cx="104" cy="18" r="3"/></svg></div>
+</article>
+<article role="button" tabindex="0" data-feature-action="terms" aria-label="M&#7903; ph&#7847;n gi&#7843;i th&iacute;ch t&#7915; kh&oacute;a" class="feature-card">
+  <div class="feature-card-top"><span class="feature-icon feature-icon-green"><span class="material-symbols-outlined">schema</span></span><span class="feature-eyebrow">T&Iacute;N HI&#7878;U &bull; GI&#7842;I TH&Iacute;CH</span></div>
+  <h3>Gi&#7843;i th&iacute;ch d&#7921; &#273;o&aacute;n</h3><p>Xem t&#7915; v&agrave; c&#7909;m t&#7915; n&agrave;o t&aacute;c &#273;&#7897;ng &#273;&#7871;n k&#7871;t qu&#7843;, k&egrave;m h&#432;&#7899;ng t&aacute;c &#273;&#7897;ng c&#7909; th&#7875;.</p>
+  <div class="feature-metric"><div><span>T&#7915; kh&oacute;a t&aacute;c &#273;&#7897;ng</span><strong>Tin th&#7853;t &harr; Tin gi&#7843;</strong></div><svg class="feature-network" viewBox="0 0 140 48" aria-hidden="true"><path d="M13 22 45 12 78 24 111 14 131 22M45 12 48 37 78 24 108 37 111 14"/><circle cx="13" cy="22" r="3"/><circle cx="45" cy="12" r="3"/><circle cx="48" cy="37" r="3"/><circle cx="78" cy="24" r="4"/><circle cx="108" cy="37" r="3"/><circle cx="111" cy="14" r="4"/><circle cx="131" cy="22" r="3"/></svg></div>
+</article>
+<article role="button" tabindex="0" data-feature-action="history" aria-label="M&#7903; l&#7883;ch s&#7917; ki&#7875;m ch&#7913;ng" class="feature-wide-card">
+  <div class="feature-wide-copy"><div class="feature-card-top"><span class="feature-icon feature-icon-red"><span class="material-symbols-outlined">fact_check</span></span><span class="feature-eyebrow">KI&#7874;M CH&#7912;NG NGU&#7890;N TIN</span></div><h3>Tin c&oacute; c&#259;n c&#7913; hay n&#7897;i dung sai l&#7879;ch?</h3><p>Quan s&aacute;t c&aacute;ch th&ocirc;ng tin &#273;&#432;&#7907;c tr&igrave;nh b&agrave;y, xem l&#7841;i k&#7871;t qu&#7843; &#273;&atilde; ki&#7875;m tra v&agrave; &#273;&#7889;i chi&#7871;u v&#7899;i ngu&#7891;n &#273;&#7897;c l&#7853;p tr&#432;&#7899;c khi chia s&#7867;.</p><div class="feature-tags"><span>Ngu&#7891;n &#273;&#7889;i chi&#7871;u</span><span>Ng&ocirc;n ng&#7919; gi&#7853;t g&acirc;n</span><span>L&#7883;ch s&#7917; ki&#7875;m tra</span></div><span class="feature-history-link">Xem l&#7883;ch s&#7917; ki&#7875;m ch&#7913;ng <span aria-hidden="true">&rarr;</span></span></div>
+  <div class="feature-comparison" aria-label="Minh h&#7885;a so s&aacute;nh tin c&oacute; ngu&#7891;n v&agrave; tin ch&#432;a x&aacute;c th&#7921;c">
+    <div class="comparison-paper comparison-paper-real"><div class="paper-top"><span class="paper-mark">NEWSROOM</span><span class="paper-check material-symbols-outlined">verified</span></div><div class="paper-photo paper-photo-real"><span class="material-symbols-outlined">account_balance</span></div><span class="paper-label paper-label-real">C&Oacute; NGU&#7890;N &#272;&#7888;I CHI&#7870;U</span><strong>C&#417; quan c&ocirc;ng b&#7889; s&#7889; li&#7879;u trong b&aacute;o c&aacute;o ch&iacute;nh th&#7913;c</strong><div class="paper-lines"><i></i><i></i><i></i></div></div>
+    <div class="comparison-paper comparison-paper-fake"><div class="paper-top"><span class="paper-mark">TIN M&#7898;I</span><span class="paper-alert material-symbols-outlined">warning</span></div><div class="paper-photo paper-photo-fake"><span class="material-symbols-outlined">campaign</span></div><span class="paper-label paper-label-fake">CH&#431;A X&Aacute;C TH&#7920;C</span><strong>Tuy&ecirc;n b&#7889; g&acirc;y s&#7889;c, kh&ocirc;ng n&ecirc;u ngu&#7891;n</strong><div class="paper-lines"><i></i><i></i><i></i></div></div>
+  </div>
+</article>
+</div></div></section>
+<!-- 3. Real verification history -->
+<section id="recent-section" class="w-full py-space-xl lg:py-24 reveal-on-scroll">
+<div class="max-w-7xl mx-auto px-margin flex flex-col gap-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm"><span class="font-label-sm text-label-sm uppercase text-primary">02 / L&#7883;ch s&#7917;</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">C&aacute;c b&agrave;i v&#7915;a &#273;&#432;&#7907;c ki&#7875;m tra</h2></div>
+<button id="clear-history" class="px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-label-lg hover:bg-secondary-fixed transition-colors">X&oacute;a l&#7883;ch s&#7917;</button>
+</div>
+<div id="history-selection-toolbar" class="history-selection-toolbar hidden" aria-live="polite"><p id="history-selection-prompt">Vui l&ograve;ng ch&#7885;n l&#7883;ch s&#7917; b&#7841;n mu&#7889;n x&oacute;a.</p><span id="history-selection-count">&#272;&atilde; ch&#7885;n 0 m&#7909;c</span><div class="history-selection-buttons"><button id="delete-selected-history" type="button" disabled>X&oacute;a m&#7909;c &#273;&atilde; ch&#7885;n</button><button id="cancel-history-selection" type="button">H&#7911;y</button></div></div>
+<div id="recent-list" tabindex="-1" class="grid grid-cols-1 md:grid-cols-3 gap-gutter"></div>
+</div></section>
+<!-- 4. Call to action -->
+<section class="w-full pb-space-xl lg:pb-24"><div class="max-w-7xl mx-auto px-margin"><div class="rounded-xl bg-inverse-surface text-inverse-on-surface p-space-xl lg:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg shadow-xl">
+<div class="flex flex-col gap-space-sm max-w-2xl"><span class="font-label-sm text-label-sm uppercase text-primary-fixed-dim">Ki&#7875;m ch&#7913;ng c&oacute; tr&aacute;ch nhi&#7879;m</span><h2 class="font-headline-md text-headline-md text-inverse-on-surface">D&#7915;ng l&#7841;i, ki&#7875;m tra, r&#7891;i h&atilde;y chia s&#7867;</h2><p class="font-body-md text-body-md text-inverse-on-surface/80">M&ocirc; h&igrave;nh ch&#7881; ph&acirc;n t&iacute;ch ng&ocirc;n ng&#7919;; h&atilde;y &#273;&#7889;i chi&#7871;u th&ecirc;m ngu&#7891;n tin &#273;&#7897;c l&#7853;p.</p></div>
+<a class="px-6 py-3 rounded-lg bg-primary text-on-primary font-label-lg hover:bg-primary-container transition-all duration-200 hover:-translate-y-0.5" href="#verify-section">Ki&#7875;m ch&#7913;ng b&agrave;i vi&#7871;t</a>
+</div></div></section>
+<script src="shared.js"></script>
+<script src="component.js"></script>
+<script type="module" src="three_scene.js"></script>
+</div>
+</main>
+<footer class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-7xl mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm">
+<p>© 2025 Veritas AI. Bảo lưu mọi quyền.</p>
+<div class="flex items-center gap-space-lg">
+<a class="hover:text-on-surface transition-colors" href="#">Điều khoản sử dụng</a>
+<a class="hover:text-on-surface transition-colors" href="#">Chính sách bảo mật</a>
+<a class="hover:text-on-surface transition-colors" href="#">Liên hệ</a>
+</div>
+</div>
+</footer>
+</body></html>
